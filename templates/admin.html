@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>訂單後台 | 吉品樂活商城</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0f1720;--panel:#17212b;--ink:#e6edf3;--muted:#8899a6;--line:#25313d;--tomato:#e0574a;--ok:#2f9e6e;--warn:#e0a020}
+  *{box-sizing:border-box}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}
+  .top{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+  .top b{font-size:17px}
+  .top a{color:var(--muted);text-decoration:none;font-size:14px}
+  .wrap{max-width:1100px;margin:22px auto;padding:0 20px}
+  .cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 20px;min-width:130px}
+  .stat .l{font-size:12px;color:var(--muted)}.stat .v{font-size:26px;font-weight:900}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:800px}
+  th,td{padding:11px 13px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+  th{background:#1c2836;color:var(--muted);font-size:12px;border-top:none}
+  .pill{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .paid{background:#123024;color:#7fe0b0}.awaiting{background:#3a3320;color:#e8c877}
+  .pending{background:#25313d;color:#89b7e0}.failed{background:#3a1a17;color:#ffb0a8}
+</style></head>
+<body>
+  <div class="top">
+    <b>吉品樂活商城 · 訂單後台</b>
+    <a href="/admin/logout">登出</a>
+  </div>
+  <div class="wrap">
+    <div class="cards">
+      <div class="stat"><div class="l">已付款訂單</div><div class="v" style="color:#7fe0b0">{{ stats.paid }}</div></div>
+      <div class="stat"><div class="l">待付款(ATM/超商)</div><div class="v" style="color:#e8c877">{{ stats.awaiting }}</div></div>
+      <div class="stat"><div class="l">未完成</div><div class="v">{{ stats.pending }}</div></div>
+      <div class="stat"><div class="l">已付款營收</div><div class="v" style="color:#7fe0b0">NT${{ '{:,}'.format(stats.revenue) }}</div></div>
+    </div>
+    <div class="panel">
+      <table>
+        <thead><tr>
+          <th>訂單編號</th><th>時間</th><th>商品</th><th>數量</th><th>金額</th>
+          <th>收件人</th><th>電話</th><th>Email</th><th>地址</th><th>付款方式</th><th>狀態</th>
+        </tr></thead>
+        <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.merchant_trade_no }}</td>
+            <td>{{ o.created_at.strftime('%m/%d %H:%M') if o.created_at else '' }}</td>
+            <td>{{ o.product_name }}</td>
+            <td>{{ o.qty }}</td>
+            <td>NT${{ '{:,}'.format(o.amount) }}</td>
+            <td>{{ o.buyer_name or '' }}</td>
+            <td>{{ o.buyer_phone or '' }}</td>
+            <td>{{ o.buyer_email or '' }}</td>
+            <td>{{ o.buyer_addr or '' }}</td>
+            <td>{{ labels.get(o.payment_type, o.payment_type or '—') }}</td>
+            <td>
+              {% if o.status=='paid' %}<span class="pill paid">已付款</span>
+              {% elif o.status=='awaiting_payment' %}<span class="pill awaiting">待付款</span>
+              {% elif o.status=='failed' %}<span class="pill failed">失敗</span>
+              {% else %}<span class="pill pending">未完成</span>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        {% if not orders %}<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:30px">尚無訂單</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body></html>

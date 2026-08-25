@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>訂單結果 | 吉品樂活國際</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--tomato:#c0271f;--paper:#fcfaf6;--ink:#241a17;--muted:#8a7c73;--line:#ece3d7;--ok:#2f7d55;--warn:#b8860b}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+  .wrap{max-width:600px;margin:0 auto;padding:50px 20px;text-align:center}
+  .icon{font-size:56px;margin-bottom:10px}
+  h1{font-size:26px;margin:6px 0}
+  p{color:#5b4f47}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0;text-align:left}
+  .card .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+  .card .row:last-child{border-bottom:none}
+  .card .row b{color:var(--tomato)}
+  .pay-info{background:#fff8ec;border:1px solid #efdcae;border-radius:12px;padding:18px;text-align:left;margin:18px 0}
+  .pay-info h3{color:var(--warn);margin:0 0 10px;font-size:16px}
+  .pay-info .kv{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+  .pay-info .kv b{font-size:18px;letter-spacing:.5px}
+  .btn{display:inline-block;background:var(--tomato);color:#fff;text-decoration:none;padding:12px 26px;
+    border-radius:10px;font-weight:700;margin:6px}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.line{background:#06c755}
+</style></head>
+<body>
+<div class="wrap">
+  {% if awaiting %}
+    <div class="icon" style="color:var(--warn)">🧾</div>
+    <h1>訂單已成立,請完成付款</h1>
+    <p>請依下列資訊於期限內繳費,款項確認後我們將盡快出貨。</p>
+    {% if info %}
+    <div class="pay-info">
+      <h3>繳費資訊</h3>
+      {% if info.BankCode %}<div class="kv"><span>銀行代碼</span><b>{{ info.BankCode }}</b></div>{% endif %}
+      {% if info.vAccount %}<div class="kv"><span>虛擬帳號</span><b>{{ info.vAccount }}</b></div>{% endif %}
+      {% if info.PaymentNo %}<div class="kv"><span>繳費代碼</span><b>{{ info.PaymentNo }}</b></div>{% endif %}
+      {% if info.Barcode1 %}<div class="kv"><span>條碼</span><b style="font-size:13px">{{ info.Barcode1 }} {{ info.Barcode2 }} {{ info.Barcode3 }}</b></div>{% endif %}
+      {% if info.ExpireDate %}<div class="kv"><span>繳費期限</span><b>{{ info.ExpireDate }}</b></div>{% endif %}
+    </div>
+    {% endif %}
+  {% elif ok %}
+    <div class="icon" style="color:var(--ok)">✓</div>
+    <h1>付款成功,感謝您的訂購!</h1>
+    <p>我們將盡快為您安排出貨(本島 5–10 天,外島 10–15 天)。</p>
+  {% elif ok is false %}
+    <div class="icon" style="color:var(--tomato)">✕</div>
+    <h1>付款未完成</h1>
+    <p>您的付款未成功或已取消。如有疑問,歡迎聯繫客服。</p>
+  {% else %}
+    <div class="icon">📦</div>
+    <h1>已返回商店</h1>
+    <p>如已完成付款,訂單狀態將於確認後更新。</p>
+  {% endif %}
+
+  {% if order %}
+  <div class="card">
+    <div class="row"><span>訂單編號</span><b>{{ order.merchant_trade_no }}</b></div>
+    <div class="row"><span>商品</span><span>{{ order.product_name }} × {{ order.qty }}</span></div>
+    <div class="row"><span>金額</span><b>NT${{ '{:,}'.format(order.amount) }}</b></div>
+    <div class="row"><span>收件人</span><span>{{ order.buyer_name }}</span></div>
+  </div>
+  {% endif %}
+
+  <div>
+    <a class="btn" href="/">回商城首頁</a>
+    <a class="btn line" href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener">聯繫客服 LINE</a>
+  </div>
+</div>
+</body></html>

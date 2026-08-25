@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>訂單後台登入</title>
+<style>
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:#17212b;color:#e6edf3;
+    display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+  .box{background:#1f2b38;border:1px solid #2b3a49;border-radius:14px;padding:30px;width:90%;max-width:360px}
+  h1{font-size:19px;margin:0 0 16px}
+  input{width:100%;padding:12px;border:1px solid #2b3a49;border-radius:9px;background:#0f1720;color:#e6edf3;font-size:15px;box-sizing:border-box}
+  button{width:100%;margin-top:14px;background:#c0271f;color:#fff;border:none;padding:12px;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer}
+  .err{background:#3a1a17;color:#ffb0a8;padding:10px;border-radius:8px;font-size:14px;margin-bottom:12px}
+</style></head>
+<body>
+  <form class="box" method="post">
+    <h1>吉品樂活商城 · 訂單後台</h1>
+    {% if error %}<div class="err">密碼錯誤</div>{% endif %}
+    <input type="password" name="pw" placeholder="請輸入後台密碼" autofocus>
+    <button type="submit">登入</button>
+  </form>
+</body></html>

@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉億蕃茄紅素膠囊 | 吉品樂活國際有限公司</title>
+<meta name="description" content="以色列死海特殊蕃茄品種、世界專利多氫茄紅素。吉億蕃茄紅素膠囊,以色列死海特殊蕃茄品種、世界專利多氫茄紅素,搭配奧地利南瓜籽油軟膠囊,台灣製造。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tomato:#c0271f; --tomato-dark:#961b16; --sun:#e06124; --vine:#2f5233;
+    --paper:#fcfaf6; --card:#ffffff; --ink:#241a17; --muted:#8a7c73; --line:#ece3d7;
+    --ok:#2f7d55;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .serif{font-family:"Noto Serif TC",serif}
+
+  /* 頂部 */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(252,250,246,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;flex-direction:column;line-height:1.15;text-decoration:none}
+  .brand .cn{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;color:var(--tomato);letter-spacing:.02em}
+  .brand .co{font-size:11px;color:var(--muted);letter-spacing:.05em}
+  .topnav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .topnav a{font-size:14px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px}
+  .topnav a:hover{background:#f3ebe0;color:var(--tomato)}
+  .cartbtn{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--tomato);color:#fff;
+    border:none;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .cartbtn:hover{background:var(--tomato-dark)}
+  .cartbtn .count{background:#fff;color:var(--tomato);border-radius:999px;min-width:20px;height:20px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;padding:0 5px}
+
+  .view{display:none}
+  .view.active{display:block}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:54px 0 34px}
+  .hero .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--vine);
+    background:#eaf1e8;border-radius:999px;padding:5px 13px;margin-bottom:18px;letter-spacing:.04em}
+  .hero h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,5vw,46px);
+    line-height:1.2;letter-spacing:.01em;margin-bottom:14px}
+  .hero h1 .accent{color:var(--tomato)}
+  .hero p.lead{font-size:16px;color:#5b4f47;margin-bottom:24px;max-width:44ch}
+  .pricerow{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+  .pricerow .now{font-family:"Noto Sans TC";font-weight:900;font-size:38px;color:var(--tomato);
+    font-variant-numeric:tabular-nums}
+  .pricerow .unit{font-size:15px;color:var(--muted)}
+  .hero .heroimg{position:relative}
+  .hero .heroimg img{border-radius:18px;box-shadow:0 24px 60px -24px rgba(120,30,20,.4);width:100%;object-fit:cover}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;
+    font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;padding:14px 26px;text-decoration:none}
+  .btn-primary{background:var(--tomato);color:#fff;box-shadow:0 10px 24px -10px rgba(192,39,31,.7)}
+  .btn-primary:hover{background:var(--tomato-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--tomato);color:var(--tomato)}
+  .btn-line{background:#06c755;color:#fff}
+  .btn-line:hover{filter:brightness(.94)}
+
+  /* 信任列 */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;padding:16px 20px}
+  .trust span{font-size:13.5px;color:var(--vine);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+  .trust span::before{content:"✓";color:var(--tomato);font-weight:900}
+
+  /* 招牌 stat */
+  .stats{padding:56px 0}
+  .stats h2{text-align:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);margin-bottom:8px}
+  .stats .sub{text-align:center;color:var(--muted);margin-bottom:34px}
+  .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;text-align:center}
+  .stat .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:40px;color:var(--tomato);line-height:1;margin-bottom:10px}
+  .stat .lbl{font-size:14.5px;color:#5b4f47}
+
+  /* 內容區塊 */
+  section.block{padding:20px 0}
+  .kicker{font-size:13px;font-weight:700;color:var(--sun);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .block h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);margin-bottom:14px;line-height:1.3}
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+  .feature.rev .txt{order:2}
+  .feature img{border-radius:14px;box-shadow:0 16px 40px -20px rgba(120,30,20,.35)}
+  .feature p{color:#5b4f47;margin-bottom:10px}
+  .feature ul{list-style:none;margin-top:8px}
+  .feature ul li{padding:5px 0 5px 26px;position:relative;color:#43392f}
+  .feature ul li::before{content:"●";color:var(--tomato);position:absolute;left:4px;font-size:11px;top:9px}
+
+  /* 規格表 */
+  .spec{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:26px 0}
+  .spec table{width:100%;border-collapse:collapse}
+  .spec th,.spec td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);font-size:14.5px;vertical-align:top}
+  .spec tr:first-child th,.spec tr:first-child td{border-top:none}
+  .spec th{width:130px;color:var(--muted);font-weight:700;background:#faf6ef;white-space:nowrap}
+
+  /* 購買盒 */
+  .buybox{background:linear-gradient(180deg,#fff, #fdf6ef);border:1px solid var(--line);border-radius:20px;
+    padding:28px;margin:30px 0;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+  .buybox .p .name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;margin-bottom:4px}
+  .buybox .p .sub{color:var(--muted);font-size:14px}
+  .buybox .p .price{font-weight:900;font-size:30px;color:var(--tomato);margin-top:8px;font-variant-numeric:tabular-nums}
+  .buybox .act{display:flex;align-items:center;gap:12px}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .qty button{width:40px;height:46px;border:none;background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+  .qty button:hover{background:#f3ebe0}
+  .qty input{width:46px;height:46px;text-align:center;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:16px;font-family:inherit}
+  .charge-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+
+  /* 購物車 / 結帳 */
+  .page{padding:40px 0 70px}
+  .page h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:30px;margin-bottom:20px}
+  .cart-item{display:grid;grid-template-columns:74px 1fr auto auto;gap:16px;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .cart-item img{width:74px;height:74px;object-fit:cover;border-radius:10px}
+  .cart-item .nm{font-weight:700}.cart-item .sb{font-size:13px;color:var(--muted)}
+  .cart-item .lineprice{font-weight:900;color:var(--tomato);font-variant-numeric:tabular-nums}
+  .rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;text-decoration:underline}
+  .summary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:10px}
+  .summary .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+  .summary .total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:900;font-size:20px}
+  .summary .total b{color:var(--tomato)}
+  .empty{text-align:center;color:var(--muted);padding:50px 0}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .field input,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;
+    font-size:15px;font-family:inherit;background:#fff}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--tomato)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .paylist{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .paylist span{font-size:13px;background:#f3ebe0;border-radius:8px;padding:6px 12px;color:#5b4f47;font-weight:600}
+  .notice{background:#fff8ec;border:1px solid #efdcae;color:#8a6d1f;border-radius:12px;padding:14px 16px;font-size:13.5px;margin:16px 0}
+
+  /* 政策頁 */
+  .legal{max-width:820px}
+  .legal h1{margin-bottom:6px}
+  .legal .updated{color:var(--muted);font-size:13px;margin-bottom:22px}
+  .legal h2{font-size:17px;color:var(--tomato);margin:24px 0 8px}
+  .legal p,.legal li{font-size:15px;color:#43392f;margin-bottom:8px}
+  .legal ul,.legal ol{padding-left:22px;margin-bottom:10px}
+  .backlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:18px}
+  .backlink:hover{color:var(--tomato)}
+
+  /* Footer */
+  footer{background:#241a17;color:#e9ddd2;margin-top:40px}
+  footer .wrap{padding:40px 20px}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer .cn{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;color:#fff;margin-bottom:8px}
+  footer p{font-size:13.5px;color:#c4b3a6;line-height:1.9}
+  footer h4{font-size:13px;color:#e7b7a0;margin-bottom:10px;letter-spacing:.05em}
+  footer a{color:#d9c7ba;text-decoration:none;font-size:14px;display:block;padding:4px 0;cursor:pointer}
+  footer a:hover{color:#fff}
+  .copyright{border-top:1px solid #3a2c25;margin-top:26px;padding-top:18px;font-size:12.5px;color:#a2908380}
+  .fill{color:#f0b89f;font-style:normal}
+
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr;gap:26px;padding:34px 0 20px}
+    .hero .heroimg{order:-1}
+    .statgrid{grid-template-columns:1fr}
+    .feature{grid-template-columns:1fr;gap:20px}
+    .feature.rev .txt{order:0}
+    .buybox{grid-template-columns:1fr;text-align:center}
+    .buybox .act{justify-content:center}
+    .grid2{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:1fr}
+    .cart-item{grid-template-columns:60px 1fr;grid-template-areas:"img nm" "img price";row-gap:6px}
+    .topnav a:not(.always){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="#" onclick="showView('home');return false;">
+      <span class="cn">吉億蕃茄紅素</span>
+      <span class="co">吉品樂活國際有限公司</span>
+    </a>
+    <nav class="topnav">
+      <a href="#" onclick="showView('home');return false;" class="always">商品</a>
+      <a href="#intro" onclick="showView('home');return false;">產品介紹</a>
+      <a href="#spec" onclick="showView('home');return false;">成分規格</a>
+      <a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener">客服 LINE</a>
+      <button class="cartbtn always" onclick="showView('cart')">
+        購物車 <span class="count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ 首頁 ============ -->
+<main id="home" class="view active">
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="txt">
+        <span class="eyebrow">以色列死海特殊蕃茄品種 · 世界專利萃取</span>
+        <h1>吉億<span class="accent">蕃茄紅素</span>膠囊<br>不一樣的多氫茄紅素</h1>
+        <p class="lead">不惜成本進口以色列死海特殊蕃茄品種,以世界專利技術萃取多氫茄紅素,搭配奧地利南瓜籽油軟膠囊。每盒 30 粒,台灣製造。</p>
+        <div class="pricerow">
+          <span class="now">NT$1,680</span>
+          <span class="unit">/ 盒(30 粒軟膠囊)</span>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="addToCart()">加入購物車</button>
+          <a class="btn btn-ghost" href="#intro">了解成分與專利</a>
+        </div>
+      </div>
+      <div class="heroimg">
+        <img src="/static/images/product-main.jpg" alt="吉億蕃茄紅素膠囊 產品包裝與軟膠囊">
+      </div>
+    </section>
+  </div>
+
+  <div class="trust">
+    <div class="wrap">
+      <span>美國 FDA 認證原料</span>
+      <span>美國/歐洲世界專利</span>
+      <span>Kosher 猶太潔食認證</span>
+      <span>Halal 清真認證</span>
+      <span>台灣製造</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="stats">
+      <h2>一顆膠囊背後的抗氧化力</h2>
+      <p class="sub">多氫茄紅素的抗氧化能力,顯著優於一般茄紅素</p>
+      <div class="statgrid">
+        <div class="stat"><div class="big">100<span style="font-size:20px">倍</span></div><div class="lbl">茄紅素抗氧化力<br>約為維生素 E 的 100 倍</div></div>
+        <div class="stat"><div class="big">1000<span style="font-size:20px">倍</span></div><div class="lbl">抗氧化力<br>約為維生素 C 的 1000 倍</div></div>
+        <div class="stat"><div class="big">30<span style="font-size:20px">mg</span></div><div class="lbl">每日兩粒<br>約含 30mg 蕃茄紅素</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap" id="intro">
+    <section class="block">
+      <div class="kicker">Product Story</div>
+      <h2>你不知道的蕃茄紅素</h2>
+    </section>
+
+    <div class="feature">
+      <div class="txt">
+        <p>以色列 LYCORED 公司自地中海沿岸特種蕃茄中提取多氫茄紅素,不但取得世界專利,並通過美國 FDA 認證,呈現不同於過去認識的茄紅素。</p>
+        <ul>
+          <li>一般茄紅素 C40H56</li>
+          <li>六氫茄紅素 C40H62(多三個單鍵)</li>
+          <li>八氫茄紅素 C40H64(多四個單鍵)</li>
+        </ul>
+        <p>一個茄紅素分子可清除上萬個自由基;多氫茄紅素更顯著優於一般茄紅素的抗氧化能力。</p>
+      </div>
+      <img src="/static/images/science.jpg" alt="多氫茄紅素科學說明">
+    </div>
+
+    <div class="feature rev">
+      <div class="txt">
+        <p><strong>逆轉勝的下半生。</strong>採用以色列死海特殊蕃茄品種萃取,是回購率高的蕃茄紅素製品。</p>
+        <p>從日常保養做起,為自己與家人補充每日所需的抗氧化力。</p>
+      </div>
+      <img src="/static/images/mens.jpg" alt="日常保養">
+    </div>
+
+    <div class="feature">
+      <div class="txt">
+        <p>地中海周邊沙漠的特有蕃茄品種 <em>Lycopene Rich Tomato</em>,以當地地下水灌溉,在嚴格監管下得到特有的高品質蕃茄。原料來自全世界最大的蕃茄製造商,位於以色列。</p>
+        <p>濃縮萃取:約 15 公噸新鮮蕃茄提煉出 1 公斤蕃茄紅素;數十顆蕃茄的精華,濃縮於一顆膠囊。</p>
+      </div>
+      <img src="/static/images/dosage.jpg" alt="蕃茄濃縮萃取說明">
+    </div>
+  </div>
+
+  <div class="wrap" id="spec">
+    <section class="block">
+      <div class="kicker">Specification</div>
+      <h2>成分與規格</h2>
+      <div class="spec">
+        <table>
+          <tr><th>產品名稱</th><td>吉億蕃茄紅素膠囊(以色列專利蕃茄紅素 + 奧地利南瓜籽油軟膠囊)</td></tr>
+          <tr><th>內容量</th><td>30 粒 / 盒</td></tr>
+          <tr><th>建議服用</th><td>一般保養每日 1 粒;加強保養每日 2 粒</td></tr>
+          <tr><th>主要成分</th><td>蕃茄萃取物油脂(Tomato Extract Oil)、茄紅素(Lycopene)、植物固醇(Phytosterol)、六氫與八氫茄紅素(Phytofluene &amp; Phytoene)、南瓜籽油(Pumpkin Seed Oil)、維生素 E 等</td></tr>
+          <tr><th>專利編號</th><td>美國 US Patent No.5,837,311、歐洲 EU Patent No.844,831</td></tr>
+          <tr><th>保存方法</th><td>請置放於陰涼處,避免陽光直射</td></tr>
+          <tr><th>保存期限</th><td>三年(未開封);有效日期依產品包裝標示</td></tr>
+          <tr><th>製造地</th><td>台灣</td></tr>
+          <tr><th>認證</th><td>美國 FDA 認證原料、Kosher 猶太潔食、Halal 清真認證</td></tr>
+        </table>
+      </div>
+      <img src="/static/images/cert.jpg" alt="原料與國際認證" style="border-radius:14px;border:1px solid var(--line)">
+      <p style="font-size:12.5px;color:var(--muted);margin-top:12px">※ 本產品為食品,非藥品,不具療效。均衡飲食、規律運動,產品不宜取代正常飲食與醫療。孕婦、慢性疾病或服藥者,請先諮詢醫師。</p>
+    </section>
+
+    <!-- 購買盒 -->
+    <div class="buybox">
+      <div class="p">
+        <div class="name">吉億蕃茄紅素膠囊</div>
+        <div class="sub">30 粒軟膠囊 / 盒 · 台灣製造</div>
+        <div class="price">NT$1,680</div>
+      </div>
+      <div class="act">
+        <div class="qty">
+          <button onclick="stepQty(-1)" aria-label="減少">−</button>
+          <input id="qty" type="number" value="1" min="1" inputmode="numeric">
+          <button onclick="stepQty(1)" aria-label="增加">+</button>
+        </div>
+        <button class="btn btn-primary" onclick="addToCart()">加入購物車</button>
+      </div>
+    </div>
+    <p class="charge-note">收費模式:單次購買,結帳時一次收取。付款透過綠界金流提供信用卡、ATM 轉帳、超商代碼等方式(金流上線後開通)。</p>
+  </div>
+</main>
+
+<!-- ============ 購物車 ============ -->
+<main id="cart" class="view">
+  <div class="wrap page">
+    <a class="backlink" onclick="showView('home')">← 繼續選購</a>
+    <h1>購物車</h1>
+    <div id="cartItems"></div>
+    <div id="cartSummary"></div>
+  </div>
+</main>
+
+<!-- ============ 結帳 ============ -->
+<main id="checkout" class="view">
+  <div class="wrap page" style="max-width:820px">
+    <a class="backlink" onclick="showView('cart')">← 回購物車</a>
+    <h1>結帳</h1>
+    <div class="grid2" style="grid-template-columns:1.2fr .8fr;align-items:start">
+      <div>
+        <div class="field"><label>收件人姓名</label><input id="co_name" placeholder="王小明"></div>
+        <div class="grid2">
+          <div class="field"><label>手機</label><input id="co_phone" placeholder="09xxxxxxxx"></div>
+          <div class="field"><label>Email</label><input id="co_email" placeholder="you@example.com"></div>
+        </div>
+        <div class="field"><label>配送地址</label><input id="co_addr" placeholder="縣市 / 區 / 路 / 號 / 樓"></div>
+        <div class="field"><label>備註(選填)</label><textarea id="co_note" rows="2" placeholder="指定到貨時段等"></textarea></div>
+
+        <div style="font-weight:700;margin:16px 0 4px">付款方式</div>
+        <div class="paylist">
+          <span>信用卡</span><span>ATM 轉帳</span><span>超商代碼繳費</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted)">付款由綠界金流(ECPay)安全處理。</p>
+      </div>
+      <div>
+        <div class="summary" id="checkoutSummary"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="placeOrder()">送出訂單</button>
+        <div class="notice">
+          出貨天期:訂單完成付款後,一般於 <strong>1–3 個工作天</strong>內出貨,配送約 1–3 天(離島或連續假期順延)。
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 訂單完成 ============ -->
+<main id="done" class="view">
+  <div class="wrap page" style="max-width:620px;text-align:center">
+    <div style="font-size:56px;color:var(--ok);margin:20px 0 6px">✓</div>
+    <h1 style="text-align:center">訂單已送出</h1>
+    <p style="color:#5b4f47;margin-bottom:8px">感謝您的訂購!訂單編號 <b id="orderNo"></b></p>
+    <p style="color:var(--muted);font-size:14.5px">我們將盡快與您聯繫確認付款與配送。付款完成後 1–3 個工作天內出貨。<br>如有問題,歡迎透過官方 LINE 與客服聯繫,或來信 <a href="mailto:csd.lohastyle@gmail.com" style="color:var(--tomato)">csd.lohastyle@gmail.com</a>。</p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-line" href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener">聯繫客服 LINE</a>
+      <button class="btn btn-ghost" onclick="showView('home')">回首頁</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 政策頁 ============ -->
+<main id="rights" class="view"><div class="wrap page legal">
+  <a class="backlink" onclick="showView('home')">← 回首頁</a>
+  <h1>消費者權益</h1>
+  <div class="updated">吉品樂活國際有限公司</div>
+  <h2>一、通訊交易解除權(七天鑑賞期)</h2>
+  <p>依《消費者保護法》,以通訊交易購買本商品者,得於收受商品後七日內,以退回商品或書面通知方式解除契約,無須說明理由及負擔任何費用。此七日為「鑑賞期」而非「試用期」。</p>
+  <h2>二、鑑賞期之例外</h2>
+  <p>本商品屬「食品」。基於食品衛生與安全,<strong>已拆封、開封或有食用之虞</strong>之商品,將影響他人衛生或商品價值,依《通訊交易解除權合理例外情事適用準則》,恕不適用七天猶豫期解約退貨。未拆封之商品於七日內仍可辦理退貨。</p>
+  <h2>三、退換貨條件</h2>
+  <ul>
+    <li>商品須為<strong>未拆封、完整包裝</strong>,並附上完整配件、贈品與發票。</li>
+    <li>若商品於送達時即有<strong>瑕疵、破損或運送毀損</strong>,請於收貨後三日內聯繫客服,我們將協助更換或退貨。</li>
+  </ul>
+  <h2>四、聯繫方式</h2>
+  <p>行使權利或有任何疑問,請透過官方 LINE:<a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener" style="color:var(--tomato)">https://lin.ee/n9FG9AN</a> 與客服聯繫,或來信 <a href="mailto:csd.lohastyle@gmail.com" style="color:var(--tomato)">csd.lohastyle@gmail.com</a>。</p>
+</div></main>
+
+<main id="terms" class="view"><div class="wrap page legal">
+  <a class="backlink" onclick="showView('home')">← 回首頁</a>
+  <h1>服務條款</h1>
+  <div class="updated">最後更新:2026 年 · 吉品樂活國際有限公司</div>
+  <p>歡迎使用本網站。當您瀏覽、下單或購買本網站商品,即表示您已閱讀、瞭解並同意以下條款。</p>
+  <h2>一、賣方資訊</h2>
+  <p>本網站由<strong>吉品樂活國際有限公司</strong>經營,銷售保健食品等商品。</p>
+  <h2>二、訂購與成立</h2>
+  <ul>
+    <li>您送出訂單後,系統將記錄訂購內容;訂單須經本公司確認並完成付款,買賣契約始為成立。</li>
+    <li>如遇商品缺貨、標價錯誤或其他不可歸責事由,本公司得取消訂單並全額退款。</li>
+  </ul>
+  <h2>三、價格與付款</h2>
+  <p>網站標示價格以新台幣計價。付款透過綠界金流(ECPay)處理,提供信用卡、ATM 轉帳、超商代碼等方式。</p>
+  <h2>四、商品資訊</h2>
+  <p>本商品為食品,非藥品,不具醫療療效。網站內容僅供產品說明,不作為醫療建議。特殊體質、疾病或服藥者請先諮詢醫師。</p>
+  <h2>五、智慧財產權</h2>
+  <p>本網站之文字、圖片、商標及相關內容,均屬本公司或授權人所有,未經同意不得重製或作商業使用。</p>
+  <h2>六、條款修訂</h2>
+  <p>本公司得隨時修訂本條款,修訂後公告於本網站即生效。</p>
+</div></main>
+
+<main id="privacy" class="view"><div class="wrap page legal">
+  <a class="backlink" onclick="showView('home')">← 回首頁</a>
+  <h1>隱私權政策</h1>
+  <div class="updated">最後更新:2026 年 · 吉品樂活國際有限公司</div>
+  <p>本公司重視您的個人資料保護。本政策說明我們如何蒐集、使用與保護您的資料。</p>
+  <h2>一、蒐集之資料</h2>
+  <ul>
+    <li>訂購與配送所需:姓名、電話、Email、配送地址。</li>
+    <li>付款所需:付款方式相關資訊(由綠界金流處理,本公司不儲存您的完整信用卡卡號)。</li>
+  </ul>
+  <h2>二、使用目的</h2>
+  <p>用於處理訂單、金流、物流配送、客戶服務與必要之聯繫通知,不作為前述目的以外之利用。</p>
+  <h2>三、資料分享</h2>
+  <p>除為完成交易所必要(如金流、物流業者),或依法令要求外,本公司<strong>不會</strong>將您的個人資料販售或提供予無關第三方。</p>
+  <h2>四、資料安全與保存</h2>
+  <p>本公司採取合理之技術與管理措施保護您的資料。付款過程透過綠界金流之加密機制處理。</p>
+  <h2>五、您的權利</h2>
+  <p>您得依《個人資料保護法》向本公司查詢、閱覽、複製、更正或請求刪除您的個人資料。</p>
+  <h2>六、聯繫方式</h2>
+  <p>如需行使權利或有疑問,請透過官方 LINE:<a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener" style="color:var(--tomato)">https://lin.ee/n9FG9AN</a> 聯繫。</p>
+</div></main>
+
+<main id="refund" class="view"><div class="wrap page legal">
+  <a class="backlink" onclick="showView('home')">← 回首頁</a>
+  <h1>退款政策</h1>
+  <div class="updated">吉品樂活國際有限公司</div>
+  <h2>一、退款條件</h2>
+  <p>符合本站「消費者權益」所述之退換貨條件(未拆封、七日內,或商品瑕疵/運送毀損)者,本公司將辦理退款。</p>
+  <h2>二、退款方式</h2>
+  <ul>
+    <li><strong>信用卡付款:</strong>刷退至原信用卡,實際入帳時間依發卡銀行作業(通常一至兩個帳單週期)。</li>
+    <li><strong>ATM 轉帳 / 超商代碼:</strong>由您提供退款帳戶,以匯款方式退還。</li>
+  </ul>
+  <h2>三、退款時程</h2>
+  <p>本公司於收到退回商品並確認符合退貨條件後,約 <strong>3–7 個工作天</strong>內辦理退款程序;實際入帳時間依金流與銀行作業而定。</p>
+  <h2>四、注意事項</h2>
+  <ul>
+    <li>退回商品請確保包裝完整,並附上發票與贈品。</li>
+    <li>因您個人因素(非商品瑕疵)辦理退貨之來回運費,依個案與客服協商。</li>
+  </ul>
+  <h2>五、聯繫方式</h2>
+  <p>辦理退款請先透過官方 LINE:<a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener" style="color:var(--tomato)">https://lin.ee/n9FG9AN</a> 聯繫客服。</p>
+</div></main>
+
+<main id="shipping" class="view"><div class="wrap page legal">
+  <a class="backlink" onclick="showView('home')">← 回首頁</a>
+  <h1>配送與出貨天期</h1>
+  <div class="updated">吉品樂活國際有限公司</div>
+  <h2>一、出貨天期</h2>
+  <p>訂單完成付款後,本公司一般於 <strong>1–3 個工作天</strong>內安排出貨(不含例假日與國定假日)。</p>
+  <h2>二、配送時間</h2>
+  <p>出貨後,台灣本島一般 <strong>1–3 個工作天</strong>送達;離島地區約 3–5 個工作天。遇連續假期或物流尖峰,到貨時間可能順延。</p>
+  <h2>三、配送範圍與運費</h2>
+  <ul>
+    <li>配送範圍:台灣本島及離島。</li>
+    <li>運費依訂單結帳頁顯示為準;滿額免運方案(如有)將於活動頁公告。</li>
+  </ul>
+  <h2>四、到貨與驗收</h2>
+  <p>收到商品時,請當面確認外包裝是否完好。如有運送破損,請拍照並於三日內聯繫客服協助處理。</p>
+  <h2>五、聯繫方式</h2>
+  <p>物流相關問題,請透過官方 LINE:<a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener" style="color:var(--tomato)">https://lin.ee/n9FG9AN</a> 聯繫。</p>
+</div></main>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="cn">吉品樂活國際有限公司</div>
+        <p>
+          LOHASTYLE INTERNATIONAL<br>
+          統一編號:83514960<br>
+          地址:台北市大安區忠孝東路四段270號7樓<br>
+          客服 LINE:<a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener" style="color:#f0b89f">https://lin.ee/n9FG9AN</a><br>
+          客服信箱:<a href="mailto:csd.lohastyle@gmail.com" style="color:#f0b89f">csd.lohastyle@gmail.com</a>
+        </p>
+      </div>
+      <div>
+        <h4>購物資訊</h4>
+        <a onclick="showView('shipping')">配送與出貨天期</a>
+        <a onclick="showView('refund')">退款政策</a>
+        <a onclick="showView('rights')">消費者權益</a>
+      </div>
+      <div>
+        <h4>關於我們</h4>
+        <a onclick="showView('terms')">服務條款</a>
+        <a onclick="showView('privacy')">隱私權政策</a>
+        <a href="https://lin.ee/n9FG9AN" target="_blank" rel="noopener">官方 LINE 客服</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 吉品樂活國際有限公司 LOHASTYLE INTERNATIONAL. 版權所有。本產品為食品,非藥品,不具療效。</div>
+  </div>
+</footer>
+
+<script>
+  var PRODUCT = { id:'lycopene', name:'吉億蕃茄紅素膠囊', sub:'30 粒軟膠囊 / 盒', price:1680, img:'/static/images/product-main.jpg' };
+  var cart = []; // {qty}
+
+  function money(n){ return 'NT$' + n.toLocaleString('en-US'); }
+
+  function stepQty(d){
+    var el=document.getElementById('qty');
+    var v=parseInt(el.value||'1',10)+d;
+    if(v<1)v=1; el.value=v;
+  }
+  function addToCart(){
+    var q=1; var el=document.getElementById('qty');
+    if(el) q=Math.max(1, parseInt(el.value||'1',10));
+    if(cart.length){ cart[0].qty += q; } else { cart.push({qty:q}); }
+    updateCount();
+    // 輕量提示
+    var b=document.getElementById('cartCount');
+    b.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:300});
+    showView('cart');
+  }
+  function updateCount(){
+    var n=cart.reduce(function(s,i){return s+i.qty;},0);
+    document.getElementById('cartCount').textContent=n;
+  }
+  function removeItem(){ cart=[]; updateCount(); renderCart(); }
+  function setQty(v){ v=Math.max(1,parseInt(v||'1',10)); if(cart.length){cart[0].qty=v;} updateCount(); renderCart(); }
+
+  function cartTotal(){ return cart.reduce(function(s,i){return s+i.qty*PRODUCT.price;},0); }
+
+  function renderCart(){
+    var items=document.getElementById('cartItems');
+    var sum=document.getElementById('cartSummary');
+    if(!cart.length){
+      items.innerHTML='<div class="empty">購物車是空的。<br><br><button class="btn btn-primary" onclick="showView(\'home\')">去選購</button></div>';
+      sum.innerHTML=''; return;
+    }
+    var it=cart[0];
+    items.innerHTML =
+      '<div class="cart-item">'+
+        '<img src="'+PRODUCT.img+'" alt="">'+
+        '<div><div class="nm">'+PRODUCT.name+'</div><div class="sb">'+PRODUCT.sub+'</div></div>'+
+        '<div class="qty"><button onclick="setQty('+(it.qty-1)+')">−</button>'+
+          '<input type="number" value="'+it.qty+'" min="1" onchange="setQty(this.value)">'+
+          '<button onclick="setQty('+(it.qty+1)+')">+</button></div>'+
+        '<div style="text-align:right"><div class="lineprice">'+money(it.qty*PRODUCT.price)+'</div>'+
+          '<button class="rm" onclick="removeItem()">移除</button></div>'+
+      '</div>';
+    sum.innerHTML =
+      '<div class="summary">'+
+        '<div class="row"><span>商品小計</span><span>'+money(cartTotal())+'</span></div>'+
+        '<div class="row"><span>運費</span><span>結帳時計算</span></div>'+
+        '<div class="row total"><span>合計</span><b>'+money(cartTotal())+'</b></div>'+
+        '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="showView(\'checkout\')">前往結帳</button>'+
+      '</div>';
+  }
+
+  function renderCheckout(){
+    var el=document.getElementById('checkoutSummary');
+    if(!cart.length){ el.innerHTML='<div class="empty">購物車是空的</div>'; return; }
+    var it=cart[0];
+    el.innerHTML =
+      '<div class="row"><span>'+PRODUCT.name+' × '+it.qty+'</span><span>'+money(it.qty*PRODUCT.price)+'</span></div>'+
+      '<div class="row"><span>運費</span><span>—</span></div>'+
+      '<div class="row total"><span>應付金額</span><b>'+money(cartTotal())+'</b></div>';
+  }
+
+  function placeOrder(){
+    var name=(document.getElementById('co_name').value||'').trim();
+    var phone=(document.getElementById('co_phone').value||'').trim();
+    var email=(document.getElementById('co_email').value||'').trim();
+    var addr=(document.getElementById('co_addr').value||'').trim();
+    var note=(document.getElementById('co_note').value||'').trim();
+    if(!cart.length){ alert('購物車是空的'); return; }
+    if(!name||!phone){ alert('請填寫收件人姓名與手機'); return; }
+    var qty = cart[0].qty;
+    // 建立表單 POST 到後端 → 導向綠界付款
+    var f=document.createElement('form');
+    f.method='POST'; f.action='/pay/create';
+    var fields={qty:qty, name:name, phone:phone, email:email, addr:addr, note:note};
+    for(var k in fields){
+      var i=document.createElement('input');
+      i.type='hidden'; i.name=k; i.value=fields[k]; f.appendChild(i);
+    }
+    document.body.appendChild(f); f.submit();
+  }
+
+  function showView(id){
+    document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+    var v=document.getElementById(id); if(v)v.classList.add('active');
+    if(id==='cart')renderCart();
+    if(id==='checkout')renderCheckout();
+    window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  }
+  updateCount();
+</script>
+</body>
+</html>
