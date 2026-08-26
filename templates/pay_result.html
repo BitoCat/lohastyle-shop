@@ -33,8 +33,7 @@
     <div class="pay-info">
       <h3>繳費資訊</h3>
       {% if info.BankCode %}<div class="kv"><span>銀行代碼</span><b>{{ info.BankCode }}</b></div>{% endif %}
-      {% if info.vAccount %}<div class="kv"><span>虛擬帳號</span><b>{{ info.vAccount }}</b></div>{% endif %}
-      {% if info.PaymentNo %}<div class="kv"><span>繳費代碼</span><b>{{ info.PaymentNo }}</b></div>{% endif %}
+      {% if info.CodeNo %}<div class="kv"><span>繳費代碼 / 虛擬帳號</span><b>{{ info.CodeNo }}</b></div>{% endif %}
       {% if info.Barcode1 %}<div class="kv"><span>條碼</span><b style="font-size:13px">{{ info.Barcode1 }} {{ info.Barcode2 }} {{ info.Barcode3 }}</b></div>{% endif %}
       {% if info.ExpireDate %}<div class="kv"><span>繳費期限</span><b>{{ info.ExpireDate }}</b></div>{% endif %}
     </div>

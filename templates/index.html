@@ -312,7 +312,7 @@
         <button class="btn btn-primary" onclick="addToCart()">加入購物車</button>
       </div>
     </div>
-    <p class="charge-note">收費模式:單次購買,結帳時一次收取。付款透過綠界金流提供信用卡、ATM 轉帳、超商代碼等方式(金流上線後開通)。</p>
+    <p class="charge-note">收費模式:單次購買,結帳時一次收取。付款透過藍新金流提供信用卡、ATM 轉帳、超商代碼等方式(金流上線後開通)。</p>
   </div>
 </main>
 
@@ -345,7 +345,7 @@
         <div class="paylist">
           <span>信用卡</span><span>ATM 轉帳</span><span>超商代碼繳費</span>
         </div>
-        <p style="font-size:13px;color:var(--muted)">付款由綠界金流(ECPay)安全處理。</p>
+        <p style="font-size:13px;color:var(--muted)">付款由藍新金流(NewebPay)安全處理。</p>
       </div>
       <div>
         <div class="summary" id="checkoutSummary"></div>
@@ -403,7 +403,7 @@
     <li>如遇商品缺貨、標價錯誤或其他不可歸責事由,本公司得取消訂單並全額退款。</li>
   </ul>
   <h2>三、價格與付款</h2>
-  <p>網站標示價格以新台幣計價。付款透過綠界金流(ECPay)處理,提供信用卡、ATM 轉帳、超商代碼等方式。</p>
+  <p>網站標示價格以新台幣計價。付款透過藍新金流(NewebPay)處理,提供信用卡、ATM 轉帳、超商代碼等方式。</p>
   <h2>四、商品資訊</h2>
   <p>本商品為食品,非藥品,不具醫療療效。網站內容僅供產品說明,不作為醫療建議。特殊體質、疾病或服藥者請先諮詢醫師。</p>
   <h2>五、智慧財產權</h2>
@@ -420,14 +420,14 @@
   <h2>一、蒐集之資料</h2>
   <ul>
     <li>訂購與配送所需:姓名、電話、Email、配送地址。</li>
-    <li>付款所需:付款方式相關資訊(由綠界金流處理,本公司不儲存您的完整信用卡卡號)。</li>
+    <li>付款所需:付款方式相關資訊(由藍新金流處理,本公司不儲存您的完整信用卡卡號)。</li>
   </ul>
   <h2>二、使用目的</h2>
   <p>用於處理訂單、金流、物流配送、客戶服務與必要之聯繫通知,不作為前述目的以外之利用。</p>
   <h2>三、資料分享</h2>
   <p>除為完成交易所必要(如金流、物流業者),或依法令要求外,本公司<strong>不會</strong>將您的個人資料販售或提供予無關第三方。</p>
   <h2>四、資料安全與保存</h2>
-  <p>本公司採取合理之技術與管理措施保護您的資料。付款過程透過綠界金流之加密機制處理。</p>
+  <p>本公司採取合理之技術與管理措施保護您的資料。付款過程透過藍新金流之加密機制處理。</p>
   <h2>五、您的權利</h2>
   <p>您得依《個人資料保護法》向本公司查詢、閱覽、複製、更正或請求刪除您的個人資料。</p>
   <h2>六、聯繫方式</h2>
@@ -582,7 +582,7 @@
     if(!cart.length){ alert('購物車是空的'); return; }
     if(!name||!phone){ alert('請填寫收件人姓名與手機'); return; }
     var qty = cart[0].qty;
-    // 建立表單 POST 到後端 → 導向綠界付款
+    // 建立表單 POST 到後端 → 導向藍新付款
     var f=document.createElement('form');
     f.method='POST'; f.action='/pay/create';
     var fields={qty:qty, name:name, phone:phone, email:email, addr:addr, note:note};

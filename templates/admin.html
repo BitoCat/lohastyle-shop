@@ -20,6 +20,7 @@
   .pill{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
   .paid{background:#123024;color:#7fe0b0}.awaiting{background:#3a3320;color:#e8c877}
   .pending{background:#25313d;color:#89b7e0}.failed{background:#3a1a17;color:#ffb0a8}
+  tr.row-paid td{background:#0e2419}
 </style></head>
 <body>
   <div class="top">
@@ -36,14 +37,21 @@
     <div class="panel">
       <table>
         <thead><tr>
-          <th>訂單編號</th><th>時間</th><th>商品</th><th>數量</th><th>金額</th>
-          <th>收件人</th><th>電話</th><th>Email</th><th>地址</th><th>付款方式</th><th>狀態</th>
+          <th>狀態</th><th>訂單編號</th><th>時間</th><th>付款方式</th><th>商品</th><th>數量</th><th>金額</th>
+          <th>收件人</th><th>電話</th><th>Email</th><th>地址</th>
         </tr></thead>
         <tbody>
         {% for o in orders %}
-          <tr>
+          <tr class="{{ 'row-paid' if o.status=='paid' else '' }}">
+            <td>
+              {% if o.status=='paid' %}<span class="pill paid">✓ 已付款</span>
+              {% elif o.status=='awaiting_payment' %}<span class="pill awaiting">待付款</span>
+              {% elif o.status=='failed' %}<span class="pill failed">失敗</span>
+              {% else %}<span class="pill pending">未完成</span>{% endif %}
+            </td>
             <td>{{ o.merchant_trade_no }}</td>
             <td>{{ o.created_at.strftime('%m/%d %H:%M') if o.created_at else '' }}</td>
+            <td>{{ labels.get(o.payment_type, o.payment_type or '—') }}</td>
             <td>{{ o.product_name }}</td>
             <td>{{ o.qty }}</td>
             <td>NT${{ '{:,}'.format(o.amount) }}</td>
@@ -51,13 +59,6 @@
             <td>{{ o.buyer_phone or '' }}</td>
             <td>{{ o.buyer_email or '' }}</td>
             <td>{{ o.buyer_addr or '' }}</td>
-            <td>{{ labels.get(o.payment_type, o.payment_type or '—') }}</td>
-            <td>
-              {% if o.status=='paid' %}<span class="pill paid">已付款</span>
-              {% elif o.status=='awaiting_payment' %}<span class="pill awaiting">待付款</span>
-              {% elif o.status=='failed' %}<span class="pill failed">失敗</span>
-              {% else %}<span class="pill pending">未完成</span>{% endif %}
-            </td>
           </tr>
         {% endfor %}
         {% if not orders %}<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:30px">尚無訂單</td></tr>{% endif %}
